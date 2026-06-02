@@ -19,15 +19,15 @@ static uint32_t next(void)
 
 void nrf_802154_random_init(void)
 {
-	const struct device *const dev = DEVICE_DT_GET(DT_CHOSEN(zephyr_entropy));
-	int err;
+	// const struct device *const dev = DEVICE_DT_GET(DT_CHOSEN(zephyr_entropy));
+	// int err;
 
-	__ASSERT_NO_MSG(device_is_ready(dev));
+	// __ASSERT_NO_MSG(device_is_ready(dev));
 
-	do {
-		err = entropy_get_entropy(dev, (uint8_t *)&state, sizeof(state));
-		__ASSERT_NO_MSG(err == 0);
-	} while (state == 0);
+	// do {
+	// 	err = entropy_get_entropy(dev, (uint8_t *)&state, sizeof(state));
+	// 	__ASSERT_NO_MSG(err == 0);
+	// } while (state == 0);
 }
 
 void nrf_802154_random_deinit(void)

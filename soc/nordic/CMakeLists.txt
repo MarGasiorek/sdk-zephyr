@@ -45,6 +45,8 @@ if(CONFIG_BUILD_WITH_TFM)
     )
 endif()
 
-add_subdirectory(${SOC_SERIES})
+if(EXISTS ${CMAKE_CURRENT_LIST_DIR}/${SOC_SERIES})
+  add_subdirectory(${SOC_SERIES})
+endif()
 
 add_subdirectory(common)

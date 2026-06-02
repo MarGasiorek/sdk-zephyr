@@ -21,6 +21,13 @@ if(NOT CONFIG_NRF_DONT_USE_STABLE_BSP)
 
   zephyr_include_directories(${BSP_DIR})
   zephyr_include_directories(${BSP_DIR}/templates)
+elseif(CONFIG_SOC_SERIES_NRF81)
+  set(BSP_DIR ${NRFX_DIR}/bsp/nrf81)
+  set(MDK_DIR ${BSP_DIR}/mdk)
+
+  zephyr_include_directories(${BSP_DIR})
+  zephyr_include_directories(${BSP_DIR}/templates)
+  include(${BSP_DIR}/zephyr/nrfx.cmake)
 endif()
 
 zephyr_include_directories(${NRFX_DIR})
